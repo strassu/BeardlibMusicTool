@@ -1,0 +1,25 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Packaging & release outputs
+build/
+dist/
+*.spec.bak
+
+# Personal runtime workspace folders (kept locally, never committed)
+bin/
+downloads/
+edits/
+jsons/
+output/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
