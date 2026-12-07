@@ -1,6 +1,6 @@
 # BeardLib Music Tool
 
-A native PyQt6 desktop GUI for building **PAYDAY 2 (Diesel 3.0 / 64-bit) BeardLib** custom heist and menu music mods from `MP3`, `WAV`, `OGG`, `FLAC`, `M4A`, `OPUS`, `AAC`, `WMA`, or `AIFF` files.
+A native PyQt6 desktop GUI for building **PAYDAY 2 BeardLib** custom heist and menu music mods from `MP3`, `WAV`, `OGG`, `FLAC`, `M4A`, `OPUS`, `AAC`, `WMA`, or `AIFF` files.
 
 Licensed under **GNU GPL-3.0**.
 
@@ -55,7 +55,7 @@ Download the latest release from the **GitHub Releases** page:
 ### Requirements
 - Python **3.10+**
 - `ffmpeg` and `ffprobe` on `PATH` (with `libvorbis`)
-- Python packages from `requirements.txt` (`PyQt6`, `numpy`)
+- Python packages from `requirements.txt` (`PyQt6`, `numpy`, `certifi`)
 
 ```bash
 pip install -r requirements.txt
@@ -77,13 +77,12 @@ Intermediate files are written to `build/` and the finished `.tar.gz` (Linux) or
 
 ---
 
-## Installing Exported Mods in PAYDAY 2 (Diesel 3.0 / 64-bit)
+## Installing Exported Mods in PAYDAY 2
 
-1. Install **64-bit SuperBLT** and **BeardLib v5.1.0+** (**v5.1.3+** recommended).
+1. Install **SuperBLT** and **BeardLib**.
 2. Click **Export BeardLib Mod** (outputs to `output/<Mod Name>/` by default).
 3. Copy the generated `<Mod Name>` folder into:
    `PAYDAY 2/assets/mod_overrides/`
-4. Launch PAYDAY 2 and pick your track in **Sound Options → Jukebox / Heist Music**.
 
 ---
 
