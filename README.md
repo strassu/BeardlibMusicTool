@@ -1,46 +1,29 @@
 # BeardLib Music Tool
 
-A native PyQt6 desktop GUI for building **PAYDAY 2 BeardLib** custom heist and menu music mods from `MP3`, `WAV`, `OGG`, `FLAC`, `M4A`, `OPUS`, `AAC`, `WMA`, or `AIFF` files.
-
-Licensed under **GNU GPL-3.0**.
+A desktop GUI for making PAYDAY 2 BeardLib custom heist and menu music mods from local audio files or YouTube links.
 
 ![BeardLib Music Tool](docs/preview.png)
 
----
+## What it does
 
-## Features
+- Load one or more audio files (`mp3`, `wav`, `ogg`, `flac`, `m4a`, `opus`, `aac`, `wma`, `aiff`) or grab audio directly from a YouTube URL using `yt-dlp`.
+- Map PAYDAY 2 heist phases (`Setup`, `Control`, `Anticipation`, `Assault`) and optional `Menu` music directly on the waveform, including intros (`start_source`) and multiple randomized loop tracks per phase.
+- Edit audio in-app: cut out sections, trim, copy/paste, drag-move slices, split regions, silence ranges, and drag fade-in/fade-out curves with live preview.
+- Layer a second overlay track (`Layer 2`) underneath the main track to mix extra clips or tracks together, preview live, and bake them into exported `.ogg` files.
+- Test phase transitions in-app with looping and the Heist Simulator before exporting.
+- Export a ready-to-use `mod_overrides` folder (`main.xml`, `loc/en.txt`, and 44.1 kHz stereo `.ogg` files) with optional loudness normalization.
+- Save and reopen projects as `.json` files.
 
-- **Multi-file workflow**: Load one or more local audio tracks or **import directly from a YouTube URL** (`+ YouTube` / `Ctrl+Y`), and assign different music phases across multiple audio files.
-- **Interactive Waveform + Live FFT Spectrum Visualizer**:
-  - Smooth cached waveform rendering (`Mouse Wheel` zoom, `Shift+Wheel` / `Middle Drag` pan, `↦ Follow` playhead toggle, end-of-track visual slack).
-  - Paint colored phase regions directly onto the waveform, drag a phase's top header bar to move it, click the waveform body to seek cleanly, drag top-corner diamond handles to shape **Fade-In / Fade-Out curves** (heard live during playback and synced with the `ms` spinboxes), or snap edges to zero-crossings for click-free loops.
-- **Full PAYDAY 2 / BeardLib Phase Support**:
-  - **Setup / Stealth** (`setup`), **Control / Fade** (`control`), **Anticipation / Build** (`anticipation`), **Assault** (`assault`), and optional **Menu Music** (`<MenuMusic>`).
-  - Supports **Main Loop (`source`)**, optional one-shot **Intro (`start_source`)**, and multiple **randomized `<track>` variants** per phase.
-- **Built-in Audio Editing & Layer 2 Overlay Track**:
-  - Ripple-delete (`✂ Cut Out`), trim, drag-move audio slices directly on the waveform, copy/cut/paste slices across tracks, split phase regions (`S`), select full track (`Ctrl+A`), and cancel any drag mid-action (`Esc`).
-  - **Layer 2 (Overlay)**: Drag editable slices downward or drag tracks from the **Audio Files** sidebar onto Layer 2 to hear them overlaid live (with seamless non-stopping **Mute Clip** / **Mute Layer** toggles) and bake them directly into exported BeardLib `.ogg` clips — all with named Undo/Redo (`Ctrl+Z` / `Ctrl+Shift+Z`) and automatic edit-cache deduplication & cleanup.
-- **In-App Preview & Interactive Heist Simulator**:
-  - Loop any individual region or audio selection (`L` or double-click header).
-  - Preview a phase's `Intro → Loop` seam seamlessly.
-  - **⚡ Heist Sim** loops each phase naturally and lets you trigger `Setup → Control → Anticipation → Assault` transitions on demand.
-- **One-Click BeardLib Export (Loudness-Mastered)**:
-  - Sample-accurate FFmpeg slicing (`atrim` + `asetpts`), phase-aware PAYDAY 2 loudness mastering (`PD2 Punchy`: Loud `-6.5 LUFS` with gentle bus compression + limiter / Stealth `-16.5 LUFS`), cover-art stripping, silence sanity check, and 44.1 kHz stereo Ogg Vorbis (`.ogg`) encoding.
-  - Save/reopen editable `.json` projects in `jsons/`.
-  - Generates `main.xml`, `loc/en.txt`, and `sounds/*.ogg` inside `output/<Mod Name>/` ready to drop into `PAYDAY 2/assets/mod_overrides/`.
+## Download
 
----
+Prebuilt releases are on the **Releases** page.
 
-## Download & Run (Prebuilt Releases)
+**Windows**
+1. Download `BeardLibMusicTool-vX.Y.Z-windows-x64.zip` and extract it.
+2. Run `BeardLibMusicTool.exe` (`ffmpeg.exe` and `ffprobe.exe` are already included in `bin/`).
 
-Download the latest release from the **GitHub Releases** page:
-
-### Windows (`.zip` — Portable, FFmpeg Included)
-1. Download `BeardLibMusicTool-vX.Y.Z-windows-x64.zip` and extract it anywhere.
-2. Run **`BeardLibMusicTool.exe`** (`ffmpeg.exe` and `ffprobe.exe` are bundled in `bin/`).
-
-### Linux (`.tar.gz` — Portable)
-1. Ensure `ffmpeg` is installed on your system (e.g. `sudo pacman -S ffmpeg` or `sudo apt install ffmpeg`).
+**Linux**
+1. Make sure `ffmpeg` is installed on your system.
 2. Extract and run:
    ```bash
    tar -xzf BeardLibMusicTool-vX.Y.Z-linux-x86_64.tar.gz
@@ -48,46 +31,32 @@ Download the latest release from the **GitHub Releases** page:
    ./BeardLibMusicTool
    ```
 
-> **Note:** Both portable builds store `downloads/`, `jsons/`, `output/`, `edits/`, and `bin/` right beside the executable.
+Both builds are portable and store `downloads/`, `jsons/`, `output/`, `edits/`, and `bin/` in the same folder as the executable.
 
----
+## Running from source
 
-## Running from Source
-
-### Requirements
-- Python **3.10+**
-- `ffmpeg` and `ffprobe` on `PATH` (with `libvorbis`)
-- Python packages from `requirements.txt` (`PyQt6`, `numpy`, `certifi`)
+Requires Python 3.10+ and `ffmpeg` / `ffprobe` on `PATH`.
 
 ```bash
 pip install -r requirements.txt
-./run.sh
-# or
 python3 main.py
 ```
 
----
-
-## Building Standalone Releases Locally
+## Building a release locally
 
 ```bash
 pip install -r packaging/requirements-build.txt
 python3 packaging/build_release.py
 ```
 
-Intermediate files are written to `build/` and the finished `.tar.gz` (Linux) or `.zip` (Windows) archive is written to `dist/` (both gitignored). Pushing a git tag like `v1.0.0` also automatically builds both Linux and Windows releases via `.github/workflows/release.yml`.
+Output goes to `dist/`.
 
----
+## Installing exported mods
 
-## Installing Exported Mods in PAYDAY 2
-
-1. Install **SuperBLT** and **BeardLib**.
-2. Click **Export BeardLib Mod** (outputs to `output/<Mod Name>/` by default).
-3. Copy the generated `<Mod Name>` folder into:
-   `PAYDAY 2/assets/mod_overrides/`
-
----
+1. Make sure you have **SuperBLT** and **BeardLib** installed.
+2. Click **Export BeardLib Mod** (exports to `output/<Mod Name>/` by default).
+3. Copy the exported folder into `PAYDAY 2/assets/mod_overrides/`.
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for details.
+GPL-3.0. See [LICENSE](LICENSE).
