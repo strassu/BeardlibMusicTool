@@ -4,6 +4,8 @@ A native PyQt6 desktop GUI for building **PAYDAY 2 BeardLib** custom heist and m
 
 Licensed under **GNU GPL-3.0**.
 
+![BeardLib Music Tool](docs/preview.png)
+
 ---
 
 ## Features
