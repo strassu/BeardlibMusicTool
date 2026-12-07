@@ -115,12 +115,6 @@ def main() -> int:
     if not bundle_dir.is_dir():
         raise RuntimeError(f"Expected PyInstaller bundle at {bundle_dir}, but it was not found.")
 
-    # Include README and GPL-3.0 LICENSE at the top level of the portable release folder
-    for doc_name in ("README.md", "LICENSE"):
-        src_doc = PROJECT_ROOT / doc_name
-        if src_doc.is_file():
-            shutil.copy2(src_doc, bundle_dir / doc_name)
-
     if args.ffmpeg_dir is not None:
         _copy_ffmpeg_binaries(args.ffmpeg_dir.resolve(), bundle_dir)
 
