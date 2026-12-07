@@ -9,9 +9,6 @@ SPEC_DIR = Path(SPECPATH).resolve()
 PROJECT_ROOT = SPEC_DIR.parent
 
 datas = []
-assets_dir = PROJECT_ROOT / "app" / "assets"
-if assets_dir.is_dir():
-    datas.append((str(assets_dir), "app/assets"))
 
 # Bundle certifi CA certificates so HTTPS downloads (e.g. yt-dlp) work across all Linux distros & Windows
 try:
