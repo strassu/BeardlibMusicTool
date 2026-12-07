@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import ssl
 import stat
 import subprocess
 import sys
@@ -109,6 +110,29 @@ def find_ytdlp(tool_root: Path) -> Optional[YtDlpBackend]:
     return None
 
 
+def _build_ssl_context() -> ssl.SSLContext:
+    """Build a reliable SSL context across source installs, Windows, and cross-distro Linux PyInstaller bundles."""
+    try:
+        import certifi  # type: ignore[import-not-found]
+
+        cafile = certifi.where()
+        if cafile and os.path.isfile(cafile):
+            return ssl.create_default_context(cafile=cafile)
+    except Exception:  # noqa: BLE001
+        pass
+
+    for candidate in (
+        "/etc/ssl/certs/ca-certificates.crt",  # Debian / Ubuntu / Arch Linux
+        "/etc/pki/tls/certs/ca-bundle.crt",    # Fedora / RHEL / CentOS
+        "/etc/ssl/ca-bundle.pem",              # openSUSE
+        "/etc/ssl/cert.pem",                   # Alpine / macOS / BSD
+    ):
+        if os.path.isfile(candidate):
+            return ssl.create_default_context(cafile=candidate)
+
+    return ssl.create_default_context()
+
+
 def download_local_ytdlp(
     tool_root: Path,
     progress_callback: Optional[Callable[[int, str], None]] = None,
@@ -125,8 +149,9 @@ def download_local_ytdlp(
         _ytdlp_download_url(),
         headers={"User-Agent": "BeardlibMusicTool/1.0"},
     )
+    ssl_ctx = _build_ssl_context()
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=60, context=ssl_ctx) as resp:
             total = int(resp.headers.get("Content-Length") or 0)
             downloaded = 0
             with open(tmp_dest, "wb") as out_f:
@@ -200,8 +225,8 @@ def download_audio_from_url(
     backend = find_ytdlp(tool_root)
     if backend is None:
         raise RuntimeError(
-            "yt-dlp is not installed. Click 'Download yt-dlp Locally' or install it via your "
-            "package manager (e.g. 'sudo pacman -S yt-dlp')."
+            "yt-dlp is not installed. Click 'Download yt-dlp Locally' or install yt-dlp "
+            "via your package manager or https://github.com/yt-dlp/yt-dlp."
         )
 
     valid_formats = {fmt for fmt, _ in DOWNLOAD_FORMATS}

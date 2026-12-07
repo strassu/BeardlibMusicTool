@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -33,10 +34,24 @@ def get_resource_path(*parts: str) -> Path:
 
 
 def subprocess_kwargs() -> dict:
-    """Return platform-specific subprocess kwargs (hides console popups on Windows)."""
+    """Return platform-specific subprocess kwargs.
+
+    - Windows: hides console popup windows (CREATE_NO_WINDOW).
+    - Frozen Linux: restores original LD_LIBRARY_PATH so external binaries (ffmpeg,
+      ffprobe, yt-dlp_linux) don't load PyInstaller's bundled _internal/ .so files.
+    """
+    kwargs: dict = {}
     if sys.platform == "win32":
-        return {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)}
-    return {}
+        kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+    elif is_frozen():
+        env = dict(os.environ)
+        orig = env.get("LD_LIBRARY_PATH_ORIG")
+        if orig is not None:
+            env["LD_LIBRARY_PATH"] = orig
+        else:
+            env.pop("LD_LIBRARY_PATH", None)
+        kwargs["env"] = env
+    return kwargs
 
 
 def find_binary(name: str, tool_root: Optional[Path] = None) -> Optional[str]:

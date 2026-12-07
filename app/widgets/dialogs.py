@@ -387,8 +387,8 @@ class YouTubeImportDialog(QDialog):
             )
             self.ytdlp_status_lbl.setStyleSheet("color:#fde68a; border:none; background:transparent;")
             self.ytdlp_status_lbl.setText(
-                "yt-dlp is not installed yet. Click 'Download yt-dlp Locally' (~3 MB) "
-                "or install via 'sudo pacman -S yt-dlp'."
+                "yt-dlp is not installed yet. Click 'Download yt-dlp Locally' "
+                "or install yt-dlp on your system PATH."
             )
             self.install_ytdlp_btn.setVisible(True)
             self.install_ytdlp_btn.setEnabled(True)
@@ -421,7 +421,8 @@ class YouTubeImportDialog(QDialog):
             self,
             "yt-dlp Download Failed",
             f"Could not download yt-dlp automatically:\n\n{err}\n\n"
-            "You can also install it manually via: sudo pacman -S yt-dlp",
+            "You can also install yt-dlp manually from https://github.com/yt-dlp/yt-dlp "
+            "or via your OS package manager (e.g. winget/scoop on Windows, apt/dnf/pacman on Linux).",
         )
 
     def _start_download(self) -> None:
@@ -431,7 +432,8 @@ class YouTubeImportDialog(QDialog):
             QMessageBox.warning(
                 self,
                 "yt-dlp Required",
-                "Install yt-dlp first by clicking 'Download yt-dlp Locally' or running 'sudo pacman -S yt-dlp'.",
+                "Install yt-dlp first by clicking 'Download yt-dlp Locally' or installing "
+                "yt-dlp onto your system PATH.",
             )
             return
         try:
